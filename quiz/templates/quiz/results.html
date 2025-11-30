@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Results</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #4f46e5;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  h1 {
+    color: #4f46e5;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .score {
+    font-size: 1.25rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: bold;
+  }
+
+  .result-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .result-card p {
+    margin: 0.25rem 0;
+  }
+
+  .user-answer {
+    font-weight: bold;
+  }
+
+  .correct {
+    color: green;
+  }
+
+  .incorrect {
+    color: red;
+  }
+
+  .btn-back {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 2rem;
+    padding: 0.75rem;
+    background: #4f46e5;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+
+  .btn-back:hover {
+    background: #3730a3;
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      margin: 1rem auto;
+      padding: 0 0.5rem;
+    }
+
+    .btn-back {
+      padding: 0.5rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>Quiz Results</header>
+
+<div class="container">
+    <h1>Results</h1>
+    <p class="score">Score: <strong>{{ score }}</strong> / {{ total }}</p>
+
+    {% for r in results %}
+        <div class="result-card">
+            <p><strong>{{ forloop.counter }}. {{ r.question }}</strong></p>
+            <p>
+                Your answer:
+                <span class="user-answer {% if r.is_correct %}correct{% else %}incorrect{% endif %}">
+                    {{ r.user_answer }}
+                </span>
+            </p>
+            {% if not r.is_correct %}
+                <p><small>✅ Correct answer: {{ r.correct_answer }}</small></p>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <a href="{% url 'quiz_select' %}" class="btn-back">Try Another File</a>
+</div>
+
+</body>
+</html>

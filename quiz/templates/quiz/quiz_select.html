@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Material for Quiz</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header {
+    background: #4f46e5;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #4f46e5;
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    font-weight: bold;
+    margin-top: 1rem;
+    display: block;
+  }
+
+  select, input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+    border-radius: 25px;
+    border: 1px solid #d1d5db;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  select:focus, input[type="text"]:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79,70,229,0.2);
+  }
+
+  button {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 0.75rem;
+    background: #4f46e5;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background: #3730a3;
+  }
+
+  .upload-link {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .upload-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    main {
+      padding: 1rem;
+    }
+
+    .card {
+      padding: 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>Select Material for Quiz</header>
+
+<main>
+  <div class="card">
+    <h1>Generate Quiz</h1>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <label for="material">Choose a study material:</label>
+      <select name="material_id" required>
+        {% for m in materials %}
+          <option value="{{ m.id }}">{{ m.title }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="topic">Enter topic (optional):</label>
+      <input type="text" name="topic" placeholder="Enter a topic about your pdf (optional)">
+
+      <button type="submit">Generate Quiz</button>
+    </form>
+
+    <a href="{% url 'upload' %}" class="upload-link">Upload new material</a>
+  </div>
+</main>
+
+</body>
+</html>

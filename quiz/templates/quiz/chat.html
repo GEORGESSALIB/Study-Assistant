@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat with {{ material.title }}</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header {
+    background: #4f46e5;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  #chat-box {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: #ffffff;
+    margin: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .message {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    border-radius: 15px;
+    word-wrap: break-word;
+  }
+
+  .user {
+    align-self: flex-end;
+    background: #4f46e5;
+    color: white;
+    border-bottom-right-radius: 0;
+  }
+
+  .ai {
+    align-self: flex-start;
+    background: #e5e7eb;
+    color: #111827;
+    border-bottom-left-radius: 0;
+  }
+
+  form {
+    display: flex;
+    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+    background: #ffffff;
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+  }
+
+  input[type="text"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: 25px;
+    border: 1px solid #d1d5db;
+    outline: none;
+  }
+
+  input[type="text"]:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79,70,229,0.2);
+  }
+
+  button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 0 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background: #3730a3;
+  }
+
+  a.back {
+    margin: 1rem;
+    display: inline-block;
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  a.back:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    #chat-box {
+      margin: 0.5rem;
+      padding: 0.5rem;
+    }
+
+    input[type="text"] {
+      padding: 0.5rem 0.75rem;
+    }
+
+    button {
+      padding: 0 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>Chatting with: {{ material.title }}</header>
+
+<div id="chat-box"></div>
+
+<form id="chat-form">
+  {% csrf_token %}
+  <input type="text" id="message" name="message" placeholder="Ask a question..." required>
+  <button type="submit">Send</button>
+</form>
+
+<a href="{% url 'chat_list' %}" class="back">← Back to materials list</a>
+
+<script>
+const form = document.getElementById("chat-form");
+const chatBox = document.getElementById("chat-box");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msgInput = document.getElementById("message");
+  const msg = msgInput.value.trim();
+  if(!msg) return;
+
+  // Append user message
+  const userDiv = document.createElement("div");
+  userDiv.className = "message user";
+  userDiv.textContent = msg;
+  chatBox.appendChild(userDiv);
+
+  msgInput.value = "";
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  // Send to server
+  const res = await fetch("", {
+    method: "POST",
+    headers: {"X-CSRFToken": form.querySelector("[name=csrfmiddlewaretoken]").value},
+    body: new URLSearchParams({message: msg})
+  });
+
+  const data = await res.json();
+
+  // Append AI message
+  const aiDiv = document.createElement("div");
+  aiDiv.className = "message ai";
+  aiDiv.textContent = data.response;
+  chatBox.appendChild(aiDiv);
+  chatBox.scrollTop = chatBox.scrollHeight;
+});
+</script>
+
+</body>
+</html>

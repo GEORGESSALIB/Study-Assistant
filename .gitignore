@@ -1,0 +1,37 @@
+# --- Django ---
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+*.sqlite3
+
+
+# Media & static (optional)
+media/
+staticfiles/
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE files
+.vscode/
+.idea/
+
+# Python
+*.py[cod]
+*$py.class
+
+# Migrations cache (keep actual migrations!)
+**/migrations/__pycache__/
+
+# --- Environment Variables ---
+.env
+*.env
+.env.local
+.env.*.local
+
+# uploads
+uploads/
+vectorstores/
